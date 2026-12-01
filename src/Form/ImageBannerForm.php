@@ -1,4 +1,5 @@
 <?php
+
 namespace PageBlocks\Form;
 
 use Laminas\Form\Element;
@@ -9,44 +10,80 @@ class ImageBannerForm extends Fieldset
 {
     public function init()
     {
+        $prefix = 'o:block[__blockIndex__][o:data]';
+
+        // Heading
         $this->add([
-            'name' => 'o:block[__blockIndex__][o:data][header]',
+            'name' => $prefix . '[header]',
             'type' => Element\Text::class,
             'options' => [
-                'label' => 'Header text', // @translate
-            ]
+                'label' => 'Heading',
+            ],
         ]);
-        
+
+        // Subheading
         $this->add([
-            'name' => 'o:block[__blockIndex__][o:data][subheader]',
+            'name' => $prefix . '[subheader]',
             'type' => Element\Text::class,
             'options' => [
-                'label' => 'Subheader text', // @translate
-            ]
+                'label' => 'Subheading',
+            ],
         ]);
-        
+
+        // Responsive image assets
+        $images = [
+            'image' => 'Large desktop image (2000px)',
+            'image_laptop' => 'Small desktop image (1600px)',
+            'image_tablet' => 'Tablet image (1200px)',
+            'image_mobile' => 'Mobile image (600px)',
+        ];
+
+        foreach ($images as $key => $label) {
+            $this->add([
+                'name' => $prefix . '[' . $key . ']',
+                'type' => OmekaElement\Asset::class,
+                'options' => [
+                    'label' => $label,
+                ],
+                'attributes' => [
+                    'required' => $key === 'image',
+                ],
+            ]);
+        }
+
+        // Alternative text
         $this->add([
-            'name' => 'o:block[__blockIndex__][o:data][image]',
-            'type' => OmekaElement\Asset::class,
+            'name' => $prefix . '[alt_text]',
+            'type' => Element\Text::class,
             'options' => [
-                'label' => 'Image asset', // @translate
+                'label' => 'Alternative text',
+                'info' => 'Describe the image for screen reader users.',
+            ],
+        ]);
+
+        // Caption
+        $this->add([
+            'name' => $prefix . '[caption]',
+            'type' => Element\Textarea::class,
+            'options' => [
+                'label' => 'Caption / attribution',
             ],
             'attributes' => [
-                'required' => true
-            ]
+                'rows' => 3,
+            ],
         ]);
-        
+
+        // Overlay tint
         $this->add([
-            'name' => 'o:block[__blockIndex__][o:data][tint]',
+            'name' => $prefix . '[tint]',
             'type' => Element\Select::class,
             'options' => [
-                'label' => 'Overlay tint', // @translate
+                'label' => 'Overlay tint',
                 'value_options' => [
-                    'dark' => 'Dark', // @translate
-                    'light' => 'Light' // @translate
-                ]
-            ]
+                    'dark' => 'Dark',
+                    'light' => 'Light',
+                ],
+            ],
         ]);
     }
 }
-?>

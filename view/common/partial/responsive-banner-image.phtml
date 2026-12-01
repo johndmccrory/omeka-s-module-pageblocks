@@ -1,0 +1,50 @@
+<?php
+
+// Use the largest available image as the fallback.
+$fallback = $images['desktop']
+    ?? $images['laptop']
+    ?? $images['tablet']
+    ?? $images['mobile']
+    ?? null;
+
+if (!$fallback) {
+    return;
+}
+
+// Use block-level alt text, falling back to the asset's alt text.
+$alt = trim((string) $altText);
+
+if ($alt === '') {
+    $alt = $fallback->altText();
+}
+
+$breakpoints = [
+    'mobile' => 600,
+    'tablet' => 1024,
+    'laptop' => 1460,
+];
+
+?>
+
+<picture class="banner-picture">
+
+    <?php foreach ($breakpoints as $size => $width): ?>
+
+        <?php if (!empty($images[$size])): ?>
+
+            <source
+                media="(max-width: <?= $width ?>px)"
+                srcset="<?= $this->escapeHtmlAttr(
+                    $images[$size]->assetUrl()
+                ) ?>">
+
+        <?php endif; ?>
+
+    <?php endforeach; ?>
+
+    <img
+        src="<?= $this->escapeHtmlAttr($fallback->assetUrl()) ?>"
+        alt="<?= $this->escapeHtmlAttr((string) $alt) ?>"
+        draggable="false">
+
+</picture>
