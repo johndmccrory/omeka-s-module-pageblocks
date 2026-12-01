@@ -30,6 +30,19 @@ class ImageBannerForm extends Fieldset
             ],
         ]);
 
+        // Introductory text
+        $this->add([
+            'name' => $prefix . '[body_text]',
+            'type' => Element\Textarea::class,
+            'options' => [
+                'label' => 'Text',
+                'info' => 'Introductory text for the split banner. Separate paragraphs with a blank line.',
+            ],
+            'attributes' => [
+                'rows' => 6,
+            ],
+        ]);
+
         // Responsive image assets
         $images = [
             'image' => 'Large desktop image (2000px)',

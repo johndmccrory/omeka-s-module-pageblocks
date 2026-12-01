@@ -44,6 +44,7 @@ class ImageBanner extends AbstractBlockLayout
             $fields = [
                 'header',
                 'subheader',
+                'body_text',
                 'image',
                 'image_laptop',
                 'image_tablet',
@@ -109,13 +110,9 @@ class ImageBanner extends AbstractBlockLayout
             'block' => $block,
             'header' => $block->dataValue('header'),
             'subheader' => $block->dataValue('subheader'),
-
-            // Retain original field for compatibility.
+            'bodyText' => $block->dataValue('body_text'),
             'image' => $block->dataValue('image'),
-
-            // Responsive image representations.
             'images' => $images,
-
             'altText' => $block->dataValue('alt_text'),
             'caption' => $block->dataValue('caption'),
             'tint' => $block->dataValue('tint'),
