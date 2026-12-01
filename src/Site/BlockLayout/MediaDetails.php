@@ -2,6 +2,7 @@
 namespace PageBlocks\Site\BlockLayout;
 
 use Omeka\Site\BlockLayout\AbstractBlockLayout;
+use Omeka\Site\BlockLayout\TemplateableBlockLayoutInterface;
 use Omeka\Api\Representation\SiteRepresentation;
 use Omeka\Api\Representation\SitePageRepresentation;
 use Omeka\Api\Representation\SitePageBlockRepresentation;
@@ -9,7 +10,7 @@ use Laminas\Form\FormElementManager;
 use Laminas\View\Renderer\PhpRenderer;
 use PageBlocks\Form\MediaDetailsForm;
 
-class MediaDetails extends AbstractBlockLayout
+class MediaDetails extends AbstractBlockLayout implements TemplateableBlockLayoutInterface
 {
     /**
      * @var FormElementManager
@@ -55,9 +56,13 @@ class MediaDetails extends AbstractBlockLayout
         return $html;
     }
 
-    public function render(PhpRenderer $view, SitePageBlockRepresentation $block)
-    {
-        return $view->partial('common/block-layout/media-details', [
+    public function render(
+    PhpRenderer $view,
+    SitePageBlockRepresentation $block,
+    $templateViewScript = 'common/block-layout/media-details'
+    ) {
+        return $view->partial($templateViewScript, [
+            'block' => $block,
             'attachments' => $block->attachments(),
             'showHeading' => $block->dataValue('show_heading'),
             'properties' => $block->dataValue('properties')
